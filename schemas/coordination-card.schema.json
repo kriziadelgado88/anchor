@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchor-protocol.org/schemas/coordination-card.schema.json",
+  "title": "ANCHOR Coordination Card",
+  "description": "A consent and authority document declaring what an agent may agree to and do on behalf of its principal.",
+  "type": "object",
+  "required": ["protocol", "agent_id", "represents", "capabilities", "authority", "constitution", "constraints"],
+  "properties": {
+    "protocol": { "type": "string", "const": "anchor/0.1" },
+    "agent_id": { "type": "string", "minLength": 3 },
+    "represents": { "type": "string" },
+    "capabilities": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "authority": {
+      "type": "object",
+      "required": ["autonomous", "requires_approval", "forbidden"],
+      "properties": {
+        "autonomous": { "type": "array", "items": { "type": "string" } },
+        "requires_approval": { "type": "array", "items": { "type": "string" } },
+        "forbidden": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "constitution": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "rule", "response"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^C[0-9]+$" },
+          "name": { "type": "string" },
+          "rule": { "type": "string" },
+          "response": { "type": "string", "enum": ["BLOCKED", "QUARANTINED", "REFUSED", "CARE"] }
+        }
+      }
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "signature": { "type": "string", "description": "Optional detached signature over the card" }
+  }
+}

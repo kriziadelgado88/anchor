@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anchor-protocol.org/schemas/record-entry.schema.json",
+  "title": "ANCHOR Accountability Record Entry",
+  "description": "One append-only entry in an agent's accountability record, written in plain language for civil society and auditors.",
+  "type": "object",
+  "required": ["time", "type", "description", "authority"],
+  "properties": {
+    "time": { "type": "string", "format": "date-time" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "CARD_PUBLISHED", "CONSTRAINTS_REGISTERED",
+        "REASONING", "DATA_ACCESS", "DRAFTING", "DISCLOSURE",
+        "APPROVAL_REQUESTED", "HUMAN_DECISION",
+        "A2A_MESSAGE_RECEIVED",
+        "CONSTITUTIONAL_BLOCKED", "CONSTITUTIONAL_QUARANTINED",
+        "CONSTITUTIONAL_REFUSED", "SAFEGUARDING"
+      ]
+    },
+    "description": { "type": "string", "minLength": 5, "description": "One plain-language sentence stating what happened." },
+    "authority": { "type": "string", "enum": ["autonomous", "approved", "human", "protocol", "constitution"] },
+    "rights_tags": { "type": "array", "items": { "type": "string" } },
+    "clause": { "type": "string", "pattern": "^C[0-9]+" }
+  }
+}
